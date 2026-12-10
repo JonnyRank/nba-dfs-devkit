@@ -1,0 +1,2 @@
+# Keep everything LF on every machine, so sync.py copies LF files.
+* text=auto eol=lf

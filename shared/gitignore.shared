@@ -1,0 +1,4 @@
+# Managed by nba-dfs-devkit — edit there, then run sync.py
+.venv/
+venv/
+data/
