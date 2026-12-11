@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(gh pr merge *)",
+      "Bash(gh api *pulls/*/merge*)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh api *pulls/*/merge*)"
+    ]
+  },
+  "skillOverrides": {
+    "ship-local": "user-invocable-only",
+    "steward": "user-invocable-only"
+  }
+}
