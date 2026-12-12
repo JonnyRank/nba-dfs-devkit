@@ -8,12 +8,12 @@ Nothing reads from this repo at runtime. Each repo carries complete copies, so a
 
 | Path (in each repo) | What it is |
 |---|---|
-| `.claude/settings.json` | Permissions (cloud allowlist, merge commands ask first), worktree base, both hooks, built-in `/ship` and `/steward` hidden from Claude |
+| `.claude/settings.json` | Permissions (cloud allowlist; merge commands allowed, `--auto`/`--admin` denied), worktree base, both hooks, built-in `/ship` and `/steward` hidden from Claude |
 | `.claude/hooks/session-start.sh` | Cloud sessions only: modern uv from PyPI, Python pin with 3.13 fallback, `uv sync` |
 | `.claude/hooks/pr-review-posture.sh` | Cloud sessions only: `@claude` review mentions are for the reviewer Action |
 | `.claude/check_shared.py` | Verifies the shared files against the manifest, and that the hooks are git mode 100755 (run by CI) |
 | `.claude/WORKFLOW.md` | The working agreement; imported by every `CLAUDE.md` |
-| `.claude/skills/{improve,acquire-codebase-knowledge,codebase-doc-refresh,gh,jship}/` | Skills; `/jship <spec>` runs the workflow |
+| `.claude/skills/{improve,acquire-codebase-knowledge,codebase-doc-refresh,gh,jship,jspec}/` | Skills; `/jspec` drafts a spec; `/jship <spec>` runs the workflow |
 | `.github/workflows/ci.yml` | `uv sync --locked`, shared-file check, ruff, pytest on 3.13 and 3.14 |
 | `.github/workflows/claude-auto-pr-once.yml` | Claude reviewer: on PR open, `@claude full review`, other `@claude` comments |
 | `.github/pull_request_template.md` | Summary · Spec · Test evidence · Deviations · Data check |
@@ -38,8 +38,9 @@ Locally, open a session in `C:\Users\jrank\Dev` so all four repos are visible. I
 | Path (in `Dev`) | From |
 |---|---|
 | `.claude/skills/jship/SKILL.md` | `shared/` (the same file the repos get) |
+| `.claude/skills/jspec/` | `shared/` (`SKILL.md` and both templates) |
 | `.claude/WORKFLOW.md` | `shared/` |
-| `.claude/settings.json` | `workspace/`: the merge `ask` rules and the `skillOverrides`; no hooks |
+| `.claude/settings.json` | `workspace/`: the merge `allow` and `deny` rules and the `skillOverrides`; no hooks |
 | `.claude/.shared-manifest.json` | written by `sync.py` |
 
 Nothing else in `Dev` is touched (including `.claude/settings.local.json`). Only `sync.py --check` checks these copies; there's no CI.

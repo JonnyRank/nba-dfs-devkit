@@ -22,10 +22,10 @@ from the devkit, including a shared hook not at git mode 100755. Exit 1 if
 any do.
 
 The workspace (the devkit's parent folder, where cross-repo sessions start)
-isn't a git repo. It gets the jship skill and WORKFLOW.md from shared/, plus
-the files under workspace/ (its .claude/settings.json), and a manifest at
-.claude/.shared-manifest.json. Nothing else there is touched, and nothing is
-staged. It is checked only by --check, not by CI.
+isn't a git repo. It gets the jship and jspec skills and WORKFLOW.md from
+shared/, plus the files under workspace/ (its .claude/settings.json), and a
+manifest at .claude/.shared-manifest.json. Nothing else there is touched, and
+nothing is staged. It is checked only by --check, not by CI.
 
 Hashing lives in shared/.claude/check_shared.py (the script each repo's CI
 runs), so the devkit and the repos always agree on what "unchanged" means.
@@ -48,7 +48,13 @@ GITIGNORE_SOURCE = "gitignore.shared"
 EXECUTABLE_DIR = ".claude/hooks/"
 
 WORKSPACE = DEVKIT.parent  # C:\Users\jrank\Dev
-WORKSPACE_SHARED = [".claude/skills/jship/SKILL.md", ".claude/WORKFLOW.md"]  # copied from shared/
+WORKSPACE_SHARED = [  # copied from shared/
+    ".claude/skills/jship/SKILL.md",
+    ".claude/skills/jspec/SKILL.md",
+    ".claude/skills/jspec/references/template-a.md",
+    ".claude/skills/jspec/references/template-b.md",
+    ".claude/WORKFLOW.md",
+]
 WORKSPACE_DIR = DEVKIT / "workspace"  # workspace-only files, e.g. .claude/settings.json
 WORKSPACE_MANIFEST = ".claude/.shared-manifest.json"
 
